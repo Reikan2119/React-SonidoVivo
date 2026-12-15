@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { API, leerError } from "../api/config";
+import { API, fetchConToken, leerError } from "../api/config";
 
 interface Usuario {
   id: number;
@@ -14,14 +14,14 @@ function AdminUsuarios() {
   const [usuarios, setUsuarios] = useState<Usuario[]>([]);
 
   const cargar = async () => {
-    const r = await fetch(`${API}/usuarios`);
+    const r = await fetchConToken(`${API}/usuarios`);
     if (r.ok) setUsuarios(await r.json());
   };
 
   useEffect(() => { cargar(); }, []);
 
   const cambiarRol = async (id: number, rol: string) => {
-    const r = await fetch(`${API}/usuarios/${id}/rol?rol=${encodeURIComponent(rol)}`, {
+    const r = await fetchConToken(`${API}/usuarios/${id}/rol?rol=${encodeURIComponent(rol)}`, {
       method: "PUT",
     });
     if (r.ok) cargar(); else alert(await leerError(r, "No se pudo cambiar el rol"));

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { obtenerProductos, obtenerCategorias, type Producto, type Categoria } from "../api/productos";
-import { API, mensajeError } from "../api/config";
+import { API, fetchConToken, mensajeError } from "../api/config";
 
 function AdminProductos() {
   const [productos, setProductos] = useState<Producto[]>([]);
@@ -27,12 +27,12 @@ function AdminProductos() {
 
   const eliminar = async (id: number) => {
     if (!confirm("¿Eliminar producto?")) return;
-    const r = await fetch(`${API}/productos/${id}`, { method: "DELETE" });
+    const r = await fetchConToken(`${API}/productos/${id}`, { method: "DELETE" });
     if (r.ok) { cargar(); window.dispatchEvent(new Event("stockActualizado")); } else alert("No se pudo eliminar");
   };
 
   const ajustarStock = async (id: number, delta: number) => {
-    const r = await fetch(`${API}/productos/${id}/stock?delta=${delta}`, { method: "PUT" });
+    const r = await fetchConToken(`${API}/productos/${id}/stock?delta=${delta}`, { method: "PUT" });
     if (r.ok) { cargar(); window.dispatchEvent(new Event("stockActualizado")); } else alert("No se pudo ajustar el stock");
   };
 
@@ -55,7 +55,7 @@ function AdminProductos() {
     }
     setGuardando(true);
     try {
-      const r = await fetch(`${API}/productos`, {
+      const r = await fetchConToken(`${API}/productos`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

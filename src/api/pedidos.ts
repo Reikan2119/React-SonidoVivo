@@ -1,4 +1,4 @@
-import { API, leerError } from "./config";
+import { API, fetchConToken, leerError } from "./config";
 
 export interface ItemPedido {
   productoId: number;
@@ -22,7 +22,7 @@ export async function crearPedido(datos: {
   direccionEntrega?: string;
   items: ItemPedido[];
 }): Promise<Pedido> {
-  const r = await fetch(`${API}/pedidos`, {
+  const r = await fetchConToken(`${API}/pedidos`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(datos),
@@ -33,25 +33,25 @@ export async function crearPedido(datos: {
 
 export async function listarPedidos(usuarioId?: number): Promise<Pedido[]> {
   const url = usuarioId ? `${API}/pedidos?usuarioId=${usuarioId}` : `${API}/pedidos`;
-  const r = await fetch(url);
+  const r = await fetchConToken(url);
   if (!r.ok) throw new Error(await leerError(r, "No se pudieron cargar los pedidos"));
   return r.json();
 }
 
 export async function obtenerPedido(id: number): Promise<Pedido> {
-  const r = await fetch(`${API}/pedidos/${id}`);
+  const r = await fetchConToken(`${API}/pedidos/${id}`);
   if (!r.ok) throw new Error(await leerError(r, "Pedido no encontrado"));
   return r.json();
 }
 
 export async function cambiarEstadoPedido(id: number, estado: string): Promise<Pedido> {
-  const r = await fetch(`${API}/pedidos/${id}/estado?estado=${encodeURIComponent(estado)}`, { method: "PUT" });
+  const r = await fetchConToken(`${API}/pedidos/${id}/estado?estado=${encodeURIComponent(estado)}`, { method: "PUT" });
   if (!r.ok) throw new Error(await leerError(r, "No se pudo cambiar el estado"));
   return r.json();
 }
 
 export async function cancelarPedido(id: number): Promise<Pedido> {
-  const r = await fetch(`${API}/pedidos/${id}/cancelar`, { method: "PUT" });
+  const r = await fetchConToken(`${API}/pedidos/${id}/cancelar`, { method: "PUT" });
   if (!r.ok) throw new Error(await leerError(r, "No se pudo cancelar el pedido"));
   return r.json();
 }

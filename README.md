@@ -25,7 +25,7 @@ Protegidas: Mis pedidos, y Panel Admin (Productos, Pedidos, Mensajes, Usuarios).
 
 ## Sesión
 
-Se guarda en `sessionStorage` (no `localStorage`).
+Se guardan el token JWT y los datos del usuario en `sessionStorage` (no `localStorage`). Cada petición privada envía el token en el encabezado `Authorization: Bearer ...`.
 
 ## Scripts
 

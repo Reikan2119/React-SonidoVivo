@@ -1,6 +1,6 @@
 
 
-import { API, leerError } from "./config";
+import { API, fetchConToken, leerError } from "./config";
 
 export interface ItemCarrito {
   productoId: number;
@@ -18,7 +18,7 @@ export interface CarritoDatos {
 }
 
 async function pedir(url: string, opciones?: RequestInit): Promise<CarritoDatos> {
-  const respuesta = opciones ? await fetch(url, opciones) : await fetch(url);
+  const respuesta = opciones ? await fetchConToken(url, opciones) : await fetchConToken(url);
   if (!respuesta.ok) {
     throw new Error(await leerError(respuesta, "No se pudo actualizar el carrito"));
   }
@@ -46,7 +46,7 @@ export function quitarDelCarrito(usuarioId: number, productoId: number) {
 }
 
 export async function vaciarCarrito(usuarioId: number) {
-  const respuesta = await fetch(`${API}/carrito/${usuarioId}`, { method: "DELETE" });
+  const respuesta = await fetchConToken(`${API}/carrito/${usuarioId}`, { method: "DELETE" });
   if (!respuesta.ok) {
     throw new Error(await leerError(respuesta, "No se pudo vaciar el carrito"));
   }

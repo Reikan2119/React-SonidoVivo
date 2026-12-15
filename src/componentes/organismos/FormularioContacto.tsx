@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { mensajeError } from "../../api/config";
+import { obtenerUsuario } from "../../api/sesion";
 import Alerta from "../atomos/Alerta";
 import CampoFormulario from "../moleculas/CampoFormulario";
 import { enviarContacto } from "../../api/contacto";
@@ -18,6 +19,12 @@ const VALORES_INICIALES: ValoresContacto = {
   asunto: "Consulta general",
   mensaje: "",
 };
+
+// Si el cliente tiene sesión, su correo se completa solo para que pueda ver la respuesta en "Mis mensajes".
+const valoresIniciales = (): ValoresContacto => ({
+  ...VALORES_INICIALES,
+  correo: obtenerUsuario()?.email ?? "",
+});
 
 const CAMPOS: CampoContacto[] = ["nombre", "correo", "asunto", "mensaje"];
 
@@ -54,7 +61,7 @@ function validarCampo(campo: CampoContacto, valor: string): string {
 }
 
 function FormularioContacto() {
-  const [valores, setValores] = useState<ValoresContacto>(VALORES_INICIALES);
+  const [valores, setValores] = useState<ValoresContacto>(valoresIniciales);
   const [errores, setErrores] = useState<ErroresContacto>({});
   const [tocados, setTocados] = useState<CamposTocados>({});
   const [intentoEnviar, setIntentoEnviar] = useState(false);
@@ -122,7 +129,7 @@ function FormularioContacto() {
         mensaje: valores.mensaje.trim(),
       });
       setEnviado(true);
-      setValores(VALORES_INICIALES);
+      setValores(valoresIniciales());
       setTocados({});
       setIntentoEnviar(false);
     } catch (error) {
@@ -214,7 +221,7 @@ function FormularioContacto() {
 
       {enviado && (
         <Alerta tipo="exito" className="mt-3 mb-0">
-          ¡Mensaje enviado correctamente! Te responderemos a la brevedad.
+          ¡Mensaje enviado correctamente! Si tienes cuenta, verás la respuesta en «Mis mensajes».
         </Alerta>
       )}
     </form>

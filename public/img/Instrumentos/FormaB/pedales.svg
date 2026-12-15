@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Pedales de Efectos">
+  <rect width="600" height="600" fill="#171310"/>
+  <rect x="24" y="24" width="552" height="552" rx="24" fill="none" stroke="#d4a017" stroke-width="3"/>
+  <rect x="190" y="170" width="220" height="250" rx="16" fill="none" stroke="#e8c766" stroke-width="6"/>
+  <circle cx="245" cy="225" r="18" fill="none" stroke="#e8c766" stroke-width="5"/>
+  <circle cx="300" cy="225" r="18" fill="none" stroke="#e8c766" stroke-width="5"/>
+  <circle cx="355" cy="225" r="18" fill="none" stroke="#e8c766" stroke-width="5"/>
+  <circle cx="300" cy="345" r="34" fill="none" stroke="#e8c766" stroke-width="6"/>
+  <circle cx="300" cy="345" r="10" fill="#e8c766"/>
+  <line x1="220" y1="420" x2="380" y2="420" stroke="#e8c766" stroke-width="5"/>
+  <text x="300" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#e8c766">Pedales de Efectos</text>
+</svg>

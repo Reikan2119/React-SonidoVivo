@@ -73,9 +73,14 @@ function Navbar() {
               </Link>
             </li>
             {usuario && usuario.rol !== "ADMINISTRADOR" && (
-              <li className="nav-item">
-                <Link className={`nav-link ${activo("/mis-pedidos")}`} to="/mis-pedidos">Mis pedidos</Link>
-              </li>
+              <>
+                <li className="nav-item">
+                  <Link className={`nav-link ${activo("/mis-pedidos")}`} to="/mis-pedidos">Mis pedidos</Link>
+                </li>
+                <li className="nav-item">
+                  <Link className={`nav-link ${activo("/mis-mensajes")}`} to="/mis-mensajes">Mis mensajes</Link>
+                </li>
+              </>
             )}
             {esAdmin && (
               <li className="nav-item">

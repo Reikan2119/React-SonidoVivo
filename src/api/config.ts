@@ -1,6 +1,25 @@
-
+import { cerrarSesion, obtenerToken } from "./sesion";
 
 export const API = "http://localhost:8080/api";
+
+/** Agrega el encabezado Authorization con el JWT de la sesión, si existe. */
+export function cabecerasConToken(extra: Record<string, string> = {}): Record<string, string> {
+  const token = obtenerToken();
+  return token ? { ...extra, Authorization: `Bearer ${token}` } : { ...extra };
+}
+
+/** fetch que adjunta el JWT y cierra la sesión si el backend responde 401. */
+export async function fetchConToken(url: string, opciones: RequestInit = {}): Promise<Response> {
+  const respuesta = await fetch(url, {
+    ...opciones,
+    headers: cabecerasConToken((opciones.headers as Record<string, string>) ?? {}),
+  });
+  if (respuesta.status === 401) {
+    cerrarSesion();
+    window.location.href = "/login";
+  }
+  return respuesta;
+}
 
 export async function leerError(respuesta: Response, porDefecto: string): Promise<string> {
   try {

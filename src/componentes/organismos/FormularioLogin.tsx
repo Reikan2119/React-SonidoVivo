@@ -3,7 +3,7 @@ import { mensajeError } from "../../api/config";
 import { useNavigate } from "react-router-dom";
 import CampoFormulario from "../moleculas/CampoFormulario";
 import { loginUsuario } from "../../api/usuarios";
-import { guardarUsuario, type UsuarioSesion } from "../../api/sesion";
+import { guardarSesion, type UsuarioSesion } from "../../api/sesion";
 
 function FormularioLogin() {
   const [email, setEmail] = useState("");
@@ -20,14 +20,14 @@ function FormularioLogin() {
 
     setEnviando(true);
     try {
-      const usuario = await loginUsuario(email.trim(), contraseña);
+      const { token, usuario } = await loginUsuario(email.trim(), contraseña);
       const sesion: UsuarioSesion = {
         id: usuario.id,
         nombre: usuario.nombre,
         email: usuario.email,
         rol: usuario.rol as UsuarioSesion["rol"],
       };
-      guardarUsuario(sesion);
+      guardarSesion(token, sesion);
       if (usuario.rol === "ADMINISTRADOR") {
         alert("¡Acceso de administrador!");
         navegacion("/admin");

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Estudio y Grabación">
+  <rect width="600" height="600" fill="#171310"/>
+  <rect x="24" y="24" width="552" height="552" rx="24" fill="none" stroke="#d4a017" stroke-width="3"/>
+  <path d="M190 330 v-40 a110 110 0 0 1 220 0 v40" fill="none" stroke="#e8c766" stroke-width="6"/>
+  <rect x="170" y="320" width="46" height="80" rx="20" fill="none" stroke="#e8c766" stroke-width="6"/>
+  <rect x="384" y="320" width="46" height="80" rx="20" fill="none" stroke="#e8c766" stroke-width="6"/>
+  <path d="M190 400 q0 40 60 40 h50" fill="none" stroke="#e8c766" stroke-width="6"/>
+  <circle cx="320" cy="440" r="14" fill="#e8c766"/>
+  <text x="300" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#e8c766">Estudio y Grabación</text>
+</svg>

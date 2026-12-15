@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Navigate } from "react-router-dom";
-import { esAdmin, obtenerUsuario } from "../../api/sesion";
+import { esAdmin, obtenerUsuario, sesionActiva } from "../../api/sesion";
 
 type Props = {
   children: ReactNode;
@@ -9,7 +9,7 @@ type Props = {
 
 function RutaProtegida({ children, soloAdmin = false }: Props) {
   const usuario = obtenerUsuario();
-  if (!usuario) {
+  if (!sesionActiva() || !usuario) {
     return <Navigate to="/login" replace />;
   }
   if (soloAdmin && !esAdmin(usuario)) {

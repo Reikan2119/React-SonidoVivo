@@ -12,6 +12,11 @@ export interface UsuarioAPI {
   fechaRegistro?: string;
 }
 
+export interface LoginRespuesta {
+  token: string;
+  usuario: UsuarioAPI;
+}
+
 export async function registrarUsuario(datos: {
   nombre: string;
   apellido: string;
@@ -29,7 +34,7 @@ export async function registrarUsuario(datos: {
   return r.json();
 }
 
-export async function loginUsuario(email: string, password: string): Promise<UsuarioAPI> {
+export async function loginUsuario(email: string, password: string): Promise<LoginRespuesta> {
   const r = await fetch(`${API}/usuarios/login`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

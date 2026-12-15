@@ -1,4 +1,4 @@
-import { API, leerError, mensajeError } from "../api/config";
+import { API, fetchConToken, leerError, mensajeError } from "../api/config";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { obtenerUsuario } from "../api/sesion";
@@ -102,7 +102,7 @@ function Carrito() {
     if (tipoEntrega === "DESPACHO" && direccion.trim() === "") { alert("Debe ingresar la dirección de entrega"); return; }
     setPagando(true);
     try {
-      const res = await fetch(`${API}/pedidos`, {
+      const res = await fetchConToken(`${API}/pedidos`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
